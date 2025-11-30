@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <link rel="stylesheet" href="/css/Register.css">
+</head>
+<body>
+<div class="form-container">
+    <h1>Register</h1>
+
+    <div th:if="${successMessage}" class="success">
+        <p th:text="${successMessage}"></p>
+    </div>
+
+    <form th:action="@{/register}" th:method="post" th:object="${register}">
+        <div class="form-group">
+            <label for="userType">User Type:</label>
+            <select id="userType" th:field="*{userType}">
+                <option value="" disabled>Select your user type</option>
+                <option value="NHS Worker">NHS Worker</option>
+                <option value="Care Provider">Care Provider</option>
+                <option value="Social Services">Social Services</option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('userType')}" th:errors="*{userType}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="userEmail">Email:</label>
+            <input type="email" id="userEmail" th:field="*{userEmail}" placeholder="Enter your email">
+            <div class="error" th:if="${#fields.hasErrors('userEmail')}" th:errors="*{userEmail}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="userPassword">Password:</label>
+            <input type="password" id="userPassword" th:field="*{userPassword}" placeholder="Enter your password">
+            <div class="error" th:if="${#fields.hasErrors('userPassword')}" th:errors="*{userPassword}"></div>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Register</button>
+        </div>
+
+        <div class="success" th:if="${successMessage}">
+            <p th:text="${successMessage}"></p>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

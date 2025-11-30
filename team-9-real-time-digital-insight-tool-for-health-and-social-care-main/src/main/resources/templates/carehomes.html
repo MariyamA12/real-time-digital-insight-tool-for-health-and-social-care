@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/search.css}">
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-white bg-white position-fixed top-0 w-100 py-3">
+            <div class="container">
+                <img src="/logo.png" alt="Website Logo" class="logopng">
+                <div class="logo">
+                    <h1 class="logo-title"><span class="blue-color">CapacityTracker</span></h1>
+                    <p class="logo-subtitle"><b>Optimise. Monitor. Succeed.</b></p>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="/carehomes">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/accommodation">Submit placement</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/myplacements">Update placement</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-container py-3">
+            <h1 class="text-center mb-4 blue-color">Our Care Homes</h1>
+            <form action="/placements/search" method="get" class="row g-3">
+                <div class="col-12">
+                    <input type="text" name="name" placeholder="Search by Name" class="form-control">
+                </div>
+                <div class="col-12 col-md-6">
+                    <select name="city" class="form-select">
+                        <option value="">All Cities</option>
+                        <option value="Cardiff">Cardiff</option>
+                        <option value="Swansea">Swansea</option>
+                        <option value="Newport">Newport</option>
+                        <option value="Wrexham">Wrexham</option>
+                        <option value="Bangor">Bangor</option>
+                        <option value="St Asaph">St Asaph</option>
+                        <option value="St Davids">St Davids</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6">
+                    <select name="type" class="form-select">
+                        <option value="">All Care Types</option>
+                        <option value="Short-term">Short-term Care (up to 3 months)</option>
+                        <option value="Long-term">Long-term Care (3+ months)</option>
+                        <option value="Emergency Care">Emergency Care</option>
+                        <option value="Specialized Care">Specialized Care</option>
+                        <option value="Mental Health">Mental Health Support</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6">
+                    <input type="number" name="minCapacity" placeholder="Min Beds" class="form-control">
+                </div>
+                <div class="col-12 col-md-6">
+                    <input type="number" name="maxCapacity" placeholder="Max Beds" class="form-control">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">Search</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="container mt-5">
+            <ul class="list-group">
+                <li class="list-group-item result-card" th:each="careHome : ${careHomes}">
+                    <section class="list-content">
+                        <h4 th:text="${careHome.placementName}"></h4>
+                        <p style="display: none;"><i class="bi bi-building"></i> Phone number: <span id="spanPhone" th:text="${careHome.placementPhone}"></span></p>
+                        <p style="display: none;"><i class="bi bi-building"></i> Address: <span id="spanAddress" th:text="${careHome.placementAddress}"></span></p>
+                        <p style="display: none;"><i class="bi bi-building"></i> Postcode: <span id="spanPostcode" th:text="${careHome.placementPostcode}"></span></p>
+                        <ul style="display: none;">
+                            <li th:each="facility : ${facilitiesMap[careHome.placementID]}"
+                                th:text="${facility.facilityName}"></li>
+                        </ul>
+                        <h5><strong>Location: </strong><span th:text="${careHome.placementLocation}"></span></h5>
+                        <div class="action-buttons">
+                            <a href="#" class="view-more" onclick="showPopup(this)">View Details</a>
+                            <a class="website-link" href="#" target="_blank">
+                                <span class="website-icon">🌐</span> Website
+                            </a>
+                        </div>
+                    </section>
+                    </article>
+                    <div class="availability"
+                         th:style="'background-color: ' + (${careHome.placementCapacity} <= 20 ? 'red' :
+                         (${careHome.placementCapacity} <= 50 ? 'orange' : 'green'))">
+                        Availability:
+                        <strong><span th:text="${careHome.placementCapacity}"></span></strong>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <aside>
+        <div id="overlay" onclick="closePopup()"></div>
+        <div id="popup">
+            <h3>Placement Details</h3>
+            <p><strong>Name: </strong> <span id="popup-name"></span></p>
+            <p><strong>Address: </strong><span id="popup-address"></span> <span id="popup-postcode"></span></p>
+            <p><strong>Phone Number: </strong> <span id="popup-phone"></span></p>
+            <p><strong>Facilities: </strong>
+            <ul id="popup-facilities"></ul>
+            </p>
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </aside>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2024 Capacity Tracker. All rights reserved.</p>
+    </footer>
+</div>
+<script src="/search.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

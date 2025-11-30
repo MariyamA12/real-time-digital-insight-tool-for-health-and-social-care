@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Homes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/search.css}">
+</head>
+
+<body>
+<div class="wrapper">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-white bg-white position-fixed top-0 w-100 py-3">
+            <div class="container">
+                <img src="/logo.png" alt="Website Logo" class="logopng">
+                <div class="logo">
+                    <h1 class="logo-title"><span class="blue-color">CapacityTracker</span></h1>
+                    <p class="logo-subtitle"><b>Optimise. Monitor. Succeed.</b></p>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="/carehomes">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="/accommodation">Submit placement</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/myplacements">Update placement</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-container">
+            <h1 class="text-center mb-4" style="color: #007bff; font-size:calc(1.375rem + 1.5vw);">Submit New Placement</h1>
+
+
+            <div th:if="${successMessage}" class="success">
+                <p th:text="${successMessage}"></p>
+            </div>
+
+            <form th:action="@{/accommodation}" th:method="post" th:object="${accommodation}">
+                <article class="form-group">
+                    <label for="vacancyName">Placement Name:</label>
+                    <input type="text" id="vacancyName" th:field="*{vacancyName}" placeholder="Enter facility name">
+                    <div class="error" th:if="${#fields.hasErrors('vacancyName')}" th:errors="*{vacancyName}"></div>
+                </article>
+
+                <article class="form-group">
+                    <label for="vacancyLocation">Placement Location:</label>
+                    <select id="vacancyLocation" th:field="*{vacancyLocation}" required>
+                        <option value="" disabled selected>Select a location</option>
+                        <option value="Cardiff">Cardiff</option>
+                        <option value="Swansea">Swansea</option>
+                        <option value="Newport">Newport</option>
+                        <option value="Wrexham">Wrexham</option>
+                        <option value="Bangor">Bangor</option>
+                        <option value="St Asaph">St Asaph</option>
+                        <option value="St Davids">St Davids</option>
+                    </select>
+                    <div class="error" th:if="${#fields.hasErrors('vacancyLocation')}" th:errors="*{vacancyLocation}"></div>
+                </article>
+
+                <article class="form-group">
+                    <label for="vacancyType" class="form-label">Placement Care Type(s):</label>
+                    <select id="vacancyType" th:field="*{vacancyType}" multiple required class="form-select form-select-lg">
+                        <option value="" disabled>Select one or more types</option>
+                        <option value="Short-term">Short-term Care (up to 3 months)</option>
+                        <option value="Long-term">Long-term Care (3+ months)</option>
+                        <option value="Emergency Care">Emergency Care</option>
+                        <option value="Specialized Care">Specialized Care</option>
+                        <option value="Mental Health">Mental Health Support</option>
+                    </select>
+                    <div class="error" th:if="${#fields.hasErrors('vacancyType')}" th:errors="*{vacancyType}"></div>
+                    <div class="form-text text-muted">
+                        Hold <b>Ctrl</b> (on Windows) or <b>Cmd</b> (on Mac) to select multiple options.
+                    </div>
+                </article>
+
+                <fieldset class="form-group">
+                    <Label>Select Facilities:</Label>
+                    <div class="facility-grid">
+                        <th:block th:each="facility, iterStat : ${allFacilities}">
+                            <div class="facility-item">
+                                <input type="checkbox" class="form-check-input" th:field="*{facilities}" th:value="${facility}" id="facility-+${iterStat.index}">
+                                <label class="form-check-label" th:for="facility-+${iterStat.index}" th:text="${facility}"></label>
+                            </div>
+                        </th:block>
+                    </div>
+                    <span th:if="${#fields.hasErrors('facilities')}" th:errors="*{facilities}" class="text-danger"></span>
+                </fieldset>
+
+                <article class="form-group">
+                    <label for="vacancyCapacity">Placement Capacity:</label>
+                    <input type="number" id="vacancyCapacity" name="vacancyCapacity" placeholder="Enter capacity">
+                    <div class="error">
+                        <span th:if="${errorMessage != null}" th:text="${errorMessage}"></span>
+                    </div>
+                </article>
+
+                <article class="form-group">
+                    <label for="vacancyPhone">Placement Phone Number:</label>
+                    <input type="tel" id="vacancyPhone" th:field="*{vacancyPhone}" placeholder="+44 1234567890">
+                </article>
+
+                <article class="form-group">
+                    <label for="vacancyEmail">Placement Email:</label>
+                    <input type="email" id="vacancyEmail" th:field="*{vacancyEmail}" placeholder="e.g., example@domain.com">
+                </article>
+
+                <article class="form-group">
+                    <label for="vacancyAddress">Placement Address:</label>
+                    <input type="text" id="vacancyAddress" th:field="*{vacancyAddress}" placeholder="Enter facility address">
+                </article>
+
+                <article class="form-group">
+                    <label for="vacancyPostcode">Placement Postcode:</label>
+                    <input type="text" id="vacancyPostcode" th:field="*{vacancyPostcode}" title="Please enter a valid UK postcode, e.g., AB1 2CD">
+                </article>
+
+                <div class="form-group">
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2024 Capacity Tracker. All rights reserved.</p>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Sunshine Care Home",
+    "address": "123 Sunny Lane, Cardiff",
+    "phone": "029 1234 5678",
+    "services": ["Elderly Care", "24/7 Nursing", "Rehabilitation"]
+  },
+  {
+    "id": 2,
+    "name": "Meadow View Home",
+    "address": "456 Green Fields, Bristol",
+    "phone": "0117 987 6543",
+    "services": ["Respite Care", "Dementia Support"]
+  }
+]

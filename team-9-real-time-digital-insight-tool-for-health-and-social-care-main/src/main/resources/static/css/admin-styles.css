@@ -1,0 +1,331 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    scroll-padding-top: 52px;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+.blue-color {
+    color: #007bff;
+}
+
+nav {
+    margin:0;
+    padding:0;
+    background-color: red;
+    text-transform: uppercase;
+    transition: background-color 0.6s;
+    z-index: 5;
+    border-bottom: 20px solid #007bff;
+}
+
+nav .nav-link,
+nav .navbar-brand,
+nav .fa-bars {
+    color: #000000;
+}
+
+nav .nav-link:hover,
+nav .navbar-brand:hover {
+    color: #039dff;
+}
+
+nav .nav-link:focus,
+nav .nav-link:hover,
+nav .navbar-nav .nav-link.active,
+nav .navbar-nav .show > .nav-link {
+    color: #039dff;
+}
+
+.navbar-toggler {
+    padding: 10px 15px;
+    border: none;
+    background-color: whitesmoke;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-toggler:hover {
+    background-color: whitesmoke;
+}
+
+.navbar-toggler-icon {
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+    content: "";
+    background: no-repeat center center;
+    background-size: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    filter: invert(1);
+}
+.p1{
+    font-size:1rem;
+}
+.logopng {
+    width: 40px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.nav-link{
+    color: #007bff;
+    text-decoration: none;
+    margin: 0 20px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.section-title {
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.underline {
+    margin: 0 auto 40px;
+    width: 60px;
+    height: 4px;
+    background-color: #039dff;
+}
+
+
+.logo {
+    text-align: right;
+    font-family: 'Arial', sans-serif;
+}
+
+
+.logo-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0;
+    color: #039dff;
+}
+
+.logo-subtitle {
+    font-size: 0.7rem;
+    color: #6c757d;
+    margin: 0;
+
+}
+
+/* Content Section Styling */
+.content {
+    padding: 2rem 1rem;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    color: #333;
+}
+
+/* List Container Styling */
+.container1 {
+    max-width: 750px;
+    margin: 1rem auto;
+    padding: 1.5rem;
+}
+
+.container1 h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #003b5c;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+/* List Styling */
+.list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-group-item {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    padding: 1rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+}
+
+.list-group-item span {
+    flex: 1; /* Allow name to take up available space */
+    text-align: left; /* Align name to the left */
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #003b5c;
+}
+
+.list-group-item .name {
+    flex: 2;
+    text-align: left;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #003b5c;
+}
+
+.list-group-item .role {
+    flex: 1; /* Smaller space for roles */
+    font-size: 1rem;
+    color: #666;
+    text-align: left;
+}
+
+.list-group-item .actions {
+    display: flex;
+    gap: 1.5rem; /* Gap between buttons */
+}
+
+/* Button Styling */
+.list-group-item .btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.list-group-item .btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.list-group-item .btn-success:hover {
+    background-color: #218838;
+}
+
+.list-group-item .btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.list-group-item .btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* Approved/Deny Styles */
+.list-group-item.approved {
+    background-color: #d4edda; /* Light green background */
+    border-color: #c3e6cb;
+    color: #155724;
+    display: flex;
+    align-items: center;
+}
+
+.list-group-item.approved .status {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #155724;
+    margin-left: auto;
+    margin-right: 1.5rem;
+}
+
+.list-group-item.approved .actions {
+    display: flex;
+    gap: 1.5rem; /* Maintain gap between buttons if multiple */
+    margin-left: auto; /* Align actions to the right if necessary */
+}
+
+.list-group-item.denied {
+    background-color: #f8d7da; /* Light red background */
+    border-color: #f5c6cb;
+    color: #721c24;
+    display: flex;
+    align-items: center;
+}
+
+.list-group-item.denied .status {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #721c24;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.modal {
+    display: none; /* Hide by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #003b5c; /* Dark blue background for footer */
+    color: white;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-size: 1rem;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+    }
+
+    .content {
+        padding: 2rem 1rem;
+    }
+
+    #admin-features button {
+        width: 100%;
+        padding: 1rem;
+    }
+}
